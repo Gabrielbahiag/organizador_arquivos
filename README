@@ -1,0 +1,44 @@
+# 📂 PyAutoOrganizer - Automação de Sistema de Arquivos (RPA)
+
+> Script de automação em Python para organização inteligente de arquivos e governança de armazenamento local.
+
+![Python](https://img.shields.io/badge/Python-3.x-blue?style=flat&logo=python)
+![Status](https://img.shields.io/badge/Status-Stable-green)
+![No Admin Required](https://img.shields.io/badge/Admin-Not%20Required-lightgrey)
+
+## 🎯 Visão Geral
+Este projeto resolve o problema da desorganização crônica em diretórios de trabalho (ex: Downloads), que impacta a produtividade. O **PyAutoOrganizer** atua como um serviço em background que:
+1.  **Categoriza** arquivos automaticamente baseando-se em suas extensões.
+2.  **Move** os arquivos para estruturas de pastas padronizadas.
+3.  **Executa Limpeza (Garbage Collection)** removendo arquivos temporários e aplicando políticas de retenção em instaladores antigos para liberar espaço em disco.
+
+Projetado para rodar em ambientes corporativos restritos, utilizando apenas a **Standard Library** do Python (zero dependências externas).
+
+## 🚀 Funcionalidades
+* **Monitoramento em Tempo Real:** Execução contínua (Polling) com baixo consumo de CPU.
+* **Log de Auditoria:** Registro detalhado de todas as operações (arquivos movidos, criados ou deletados) em `log_organizacao.txt`.
+* **Tratamento de Conflitos:** Renomeação automática se o arquivo de destino já existir.
+* **Política de Retenção de Dados:**
+    * Arquivos `.tmp` são removidos imediatamente.
+    * Instaladores (`.exe`, `.msi`) são retidos por 30 dias e deletados automaticamente após expiração.
+
+## 🛠️ Tecnologias Utilizadas
+* **Python 3** (Core)
+* **OS & Shutil:** Manipulação de sistema de arquivos.
+* **Time & Datetime:** Controle de loops e timestamps para verificação de idade de arquivos.
+
+## ⚙️ Como Rodar
+Não é necessário instalação (pip install), pois usa apenas bibliotecas nativas.
+
+1.  Clone este repositório.
+2.  Abra o arquivo `organizador.py` e configure a variável `PASTA_ALVO` com o caminho do diretório que deseja monitorar.
+3.  Execute no terminal:
+    ```bash
+    python organizador.py
+    ```
+
+## 📝 Customização
+Você pode alterar as regras de negócio editando o dicionário `EXTENSOES` ou a constante `DIAS_RETENCAO` no início do código.
+
+---
+*Desenvolvido por [Gabriel Bahia]*
